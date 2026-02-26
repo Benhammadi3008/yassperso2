@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Until 11 September 2026 💫</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    z-index: 2;
+}
+
+h1 {
+    font-weight: 300;
+    margin-bottom: 40px;
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+}
+
+.countdown {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.time-box {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 30px 20px;
+    min-width: 120px;
+    box-shadow: 0 0 20px rgba(255,255,255,0.2);
+    transition: 0.3s;
+}
+
+.time-box:hover {
+    transform: scale(1.1);
+}
+
+.time {
+    font-size: 2.5rem;
+    font-weight: 600;
+}
+
+.label {
+    font-size: 0.9rem;
+    opacity: 0.7;
+    letter-spacing: 1px;
+}
+
+/* Floating particles */
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: float 10s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) scale(0); }
+    50% { transform: translateY(50vh) scale(1); }
+    100% { transform: translateY(-10vh) scale(0); }
+}
+
+.final-message {
+    font-size: 3rem;
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff4da6; }
+    to { text-shadow: 0 0 30px #ff99cc; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Le Plus Beau Jour De Notre Vie💖</h1>
+    <div class="countdown">
+        <div class="time-box">
+            <div id="days" class="time">0</div>
+            <div class="label">Days</div>
+        </div>
+        <div class="time-box">
+            <div id="hours" class="time">0</div>
+            <div class="label">Hours</div>
+        </div>
+        <div class="time-box">
+            <div id="minutes" class="time">0</div>
+            <div class="label">Minutes</div>
+        </div>
+        <div class="time-box">
+            <div id="seconds" class="time">0</div>
+            <div class="label">Seconds</div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+// Target date
+const targetDate = new Date("September 11, 2026 00:00:00").getTime();
+
+const daysEl = document.getElementById("days");
+const hoursEl = document.getElementById("hours");
+const minutesEl = document.getElementById("minutes");
+const secondsEl = document.getElementById("seconds");
+
+function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    if (distance <= 0) {
+        document.querySelector(".container").innerHTML =
+            '<div class="final-message">💍 The Day Has Arrived 💖</div>';
+        clearInterval(interval);
+        return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    daysEl.textContent = days;
+    hoursEl.textContent = hours;
+    minutesEl.textContent = minutes;
+    secondsEl.textContent = seconds;
+}
+
+const interval = setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// Create floating particles
+function createParticle() {
+    const particle = document.createElement("div");
+    particle.classList.add("particle");
+    particle.style.left = Math.random() * 100 + "vw";
+    particle.style.animationDuration = (Math.random() * 5 + 5) + "s";
+    document.body.appendChild(particle);
+
+    setTimeout(() => {
+        particle.remove();
+    }, 10000);
+}
+
+setInterval(createParticle, 300);
+
+</script>
+
+</body>
+</html>
